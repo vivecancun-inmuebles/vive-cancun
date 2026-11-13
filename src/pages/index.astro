@@ -1,0 +1,260 @@
+---
+const whatsapp = "https://wa.me/529996427571";
+
+const depto = {
+  titulo: "Departamento en renta en Jardines del Sur 4, Cancún",
+  precio: "$15,000 MXN/mes",
+  notaPrecio: "Mantenimiento incluido",
+  fotos: [
+    { src: "/fotos/jardines/wm_recamara1.jpg", alt: "Recámara principal del departamento en Jardines del Sur 4" },
+    { src: "/fotos/jardines/wm_bano.jpg", alt: "Baño del departamento en Jardines del Sur 4" },
+    { src: "/fotos/jardines/wm_recamara2.jpg", alt: "Segunda recámara del departamento en Jardines del Sur 4" },
+    { src: "/fotos/jardines/wm_recamara3.jpg", alt: "Tercera recámara del departamento en Jardines del Sur 4" },
+    { src: "/fotos/jardines/wm_escaleras.jpg", alt: "Escaleras del departamento en Jardines del Sur 4" },
+    { src: "/fotos/jardines/wm_roof.jpg", alt: "Roof garden privado techado del departamento en Jardines del Sur 4" },
+  ],
+  caracteristicas: [
+    "3 recámaras",
+    "2.5 baños",
+    "Amueblado",
+    "Roof garden privado techado",
+    "100 m² de construcción · 120 m² totales",
+    "Pet friendly",
+    "Alberca",
+    "Gimnasio",
+    "Áreas verdes",
+    "1 cajón de estacionamiento propio",
+  ],
+  portales: [
+    { nombre: "Inmuebles24", url: "https://www.inmuebles24.com/propiedades/clasificado/alclappa-departamento-en-renta-en-jardines-del-sur-4-cancun-151579908.html" },
+    { nombre: "Vivanuncios", url: "https://www.vivanuncios.com.mx/a-renta-departamento/cancun/departamento-en-renta-en-jardines-del-sur-4-cancun-3-recamaras-roof-garden-t/151580138" },
+    { nombre: "Propiedades.com", url: "https://propiedades.com/inmuebles/departamento-en-renta-jardines-del-sur-4-sn-jardines-del-sur-quintana_roo-31941230" },
+  ],
+};
+
+const terreno = {
+  titulo: "Terreno en venta en Altái, Cancún",
+  precio: "$1,500,000 MXN",
+  notaPrecio: "Altái by Grupo Cumbres",
+  fotos: [
+    { src: "/fotos/altai/wm_calle.jpg", alt: "Calle Cordillera de los Andes frente al terreno en Altái" },
+    { src: "/fotos/altai/wm_area_verde.jpg", alt: "Área verde colindante con el terreno en Altái" },
+    { src: "/fotos/altai/wm_viviendas.jpg", alt: "Viviendas del residencial Altái" },
+    { src: "/fotos/altai/wm_calle2.jpg", alt: "Vista de la calle del terreno en Altái" },
+    { src: "/fotos/altai/wm_area_verde2.jpg", alt: "Área verde junto al terreno en Altái" },
+  ],
+  caracteristicas: [
+    "186.28 m²",
+    "Colinda con área verde",
+    "Calle Cordillera de los Andes, Mz 174 lote 8, SM 337",
+    "Frente 9.23 m · Fondo 8.55 m",
+    "Laterales 20.69 m y 21.22 m",
+    "Mantenimiento al corriente: $1,600/mes",
+  ],
+  portales: [
+    { nombre: "Inmuebles24", url: "https://www.inmuebles24.com/propiedades/clasificado/vecltepa-terreno-en-venta-en-altai-cancun-186.28-m-sup2--151579704.html" },
+    { nombre: "Vivanuncios", url: "https://www.vivanuncios.com.mx/a-venta-terreno/cancun/terreno-en-venta-en-altai-cancun-18628-m-sup2--colinda-con-area-verde/151580092" },
+    { nombre: "Propiedades.com", url: "https://propiedades.com/inmuebles/terreno-habitacional-en-venta-cordillera-de-los-andes-via-cumbres-residencial-quintana_roo-31941088" },
+  ],
+};
+
+const anuncios = [depto, terreno];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vive Cancún — Venta y renta en Cancún</title>
+    <meta
+      name="description"
+      content="Vive Cancún: venta y renta de propiedades en Cancún. Donde el Caribe se vuelve hogar."
+    />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <style>
+      :root {
+        --turquesa: #12b5a5;
+        --turquesa-oscuro: #0a8a7d;
+        --coral: #ff6b5b;
+        --coral-oscuro: #e5503f;
+        --crema: #fff7ec;
+        --texto: #21322f;
+        --suave: #5c6f6b;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        background: var(--crema);
+        color: var(--texto);
+        line-height: 1.5;
+      }
+      header {
+        background: linear-gradient(135deg, var(--turquesa) 0%, var(--turquesa-oscuro) 100%);
+        color: #fff;
+        text-align: center;
+        padding: 2.5rem 1rem 2rem;
+      }
+      header img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--crema);
+        padding: 6px;
+        object-fit: cover;
+      }
+      header h1 { font-size: 2.4rem; margin-top: 0.8rem; letter-spacing: 0.5px; }
+      header p { font-size: 1.15rem; font-style: italic; opacity: 0.95; }
+      main { max-width: 1080px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+      .anuncio {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 6px 24px rgba(10, 138, 125, 0.12);
+        overflow: hidden;
+        margin-bottom: 2.5rem;
+      }
+      .galeria { background: #0e2a26; }
+      .foto-principal {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        display: block;
+      }
+      .miniaturas {
+        display: flex;
+        gap: 6px;
+        padding: 8px;
+        overflow-x: auto;
+      }
+      .miniaturas button {
+        border: 3px solid transparent;
+        border-radius: 8px;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        flex: 0 0 auto;
+      }
+      .miniaturas button.activa { border-color: var(--coral); }
+      .miniaturas img {
+        width: 92px;
+        height: 62px;
+        object-fit: cover;
+        border-radius: 5px;
+        display: block;
+      }
+      .detalle { padding: 1.6rem; }
+      .detalle h2 { font-size: 1.5rem; color: var(--turquesa-oscuro); margin-bottom: 0.4rem; }
+      .precio { font-size: 1.7rem; font-weight: 700; color: var(--coral-oscuro); }
+      .nota-precio { color: var(--suave); margin-bottom: 1rem; }
+      .caracteristicas {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.45rem 1.2rem;
+        margin: 1rem 0 1.4rem;
+      }
+      .caracteristicas li::before { content: "✔ "; color: var(--turquesa); font-weight: 700; }
+      .acciones { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+      .btn-whatsapp {
+        background: #25d366;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        padding: 0.75rem 1.4rem;
+        border-radius: 999px;
+        display: inline-block;
+      }
+      .btn-whatsapp:hover { background: #1eb856; }
+      .portales { margin-top: 1.1rem; color: var(--suave); font-size: 0.95rem; }
+      .portales a { color: var(--turquesa-oscuro); font-weight: 600; margin-right: 0.9rem; }
+      footer {
+        background: var(--turquesa-oscuro);
+        color: #fff;
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+      footer a { color: #ffe1dc; font-weight: 600; }
+      footer .marca { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.3rem; }
+      @media (max-width: 560px) {
+        header h1 { font-size: 1.9rem; }
+        .detalle { padding: 1.1rem; }
+        .precio { font-size: 1.4rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="/logo.png" alt="Logo de Vive Cancún: libélula turquesa en forma de llave y casa" />
+      <h1>Vive Cancún</h1>
+      <p>Donde el Caribe se vuelve hogar</p>
+    </header>
+
+    <main>
+      {
+        anuncios.map((a) => (
+          <article class="anuncio">
+            <div class="galeria">
+              <img class="foto-principal" src={a.fotos[0].src} alt={a.fotos[0].alt} />
+              <div class="miniaturas" role="group" aria-label="Fotos de la propiedad">
+                {a.fotos.map((f, i) => (
+                  <button type="button" class={i === 0 ? "activa" : ""} data-src={f.src} data-alt={f.alt} aria-label={`Ver foto ${i + 1}`}>
+                    <img src={f.src} alt="" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div class="detalle">
+              <h2>{a.titulo}</h2>
+              <div class="precio">{a.precio}</div>
+              <div class="nota-precio">{a.notaPrecio}</div>
+              <ul class="caracteristicas">
+                {a.caracteristicas.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+              <div class="acciones">
+                <a class="btn-whatsapp" href={whatsapp} target="_blank" rel="noopener">
+                  Me interesa — WhatsApp
+                </a>
+              </div>
+              <div class="portales">
+                También en:{" "}
+                {a.portales.map((p) => (
+                  <a href={p.url} target="_blank" rel="noopener">
+                    {p.nombre}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </main>
+
+    <footer>
+      <div class="marca">Vive Cancún</div>
+      <p>Venta y renta en Cancún · Tu hogar en el Caribe</p>
+      <p>
+        WhatsApp: <a href={whatsapp} target="_blank" rel="noopener">999 642 7571</a><br />
+        Correo: <a href="mailto:vivecancun.inmuebles@gmail.com">vivecancun.inmuebles@gmail.com</a>
+      </p>
+    </footer>
+
+    <script>
+      // Galería: al tocar una miniatura se cambia la foto principal de su anuncio.
+      document.querySelectorAll(".galeria").forEach((galeria) => {
+        const principal = galeria.querySelector(".foto-principal");
+        galeria.querySelectorAll(".miniaturas button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            principal.src = btn.dataset.src;
+            principal.alt = btn.dataset.alt;
+            galeria
+              .querySelectorAll(".miniaturas button")
+              .forEach((b) => b.classList.remove("activa"));
+            btn.classList.add("activa");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
