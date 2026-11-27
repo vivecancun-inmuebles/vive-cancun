@@ -58,7 +58,34 @@ const terreno = {
   ],
 };
 
-const anuncios = [depto, terreno];
+const nader = {
+  titulo: "Departamento en renta en Av. Nader, Centro, Cancún",
+  precio: "$13,500 MXN/mes",
+  notaPrecio: "A unas cuadras de Puerto Cancún",
+  fotos: [
+    { src: "/fotos/nader/wm_sala.jpg", alt: "Sala-comedor amplia del departamento en Av. Nader" },
+    { src: "/fotos/nader/wm_cocina.jpg", alt: "Cocina amplia del departamento en Av. Nader" },
+    { src: "/fotos/nader/wm_cocina_barra.jpg", alt: "Cocina con barra desayunadora del departamento en Av. Nader" },
+    { src: "/fotos/nader/wm_recamara1.jpg", alt: "Primera recámara del departamento en Av. Nader" },
+    { src: "/fotos/nader/wm_recamara2.jpg", alt: "Segunda recámara del departamento en Av. Nader" },
+    { src: "/fotos/nader/wm_bano.jpg", alt: "Baño completo del departamento en Av. Nader" },
+  ],
+  caracteristicas: [
+    "2 recámaras con A/C, ventiladores y clósets",
+    "1 baño completo",
+    "Sala-comedor amplia",
+    "Cocina amplia con barra desayunadora",
+    "90 m²",
+    "Cuarto piso (sin elevador)",
+    "Semi amueblado",
+    "Se aceptan mascotas pequeñas",
+    "Edificio tranquilo, pocos vecinos",
+    "Gym Evolve, restaurantes, escuela de inglés y hospitales cerca",
+  ],
+  portales: [],
+};
+
+const anuncios = [nader, depto, terreno];
 ---
 
 <!doctype html>
@@ -217,14 +244,16 @@ const anuncios = [depto, terreno];
                   Me interesa — WhatsApp
                 </a>
               </div>
-              <div class="portales">
-                También en:{" "}
-                {a.portales.map((p) => (
-                  <a href={p.url} target="_blank" rel="noopener">
-                    {p.nombre}
-                  </a>
-                ))}
-              </div>
+              {a.portales.length > 0 && (
+                <div class="portales">
+                  También en:{" "}
+                  {a.portales.map((p) => (
+                    <a href={p.url} target="_blank" rel="noopener">
+                      {p.nombre}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </article>
         ))
