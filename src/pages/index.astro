@@ -2,16 +2,12 @@
 const whatsapp = "https://wa.me/529996427571";
 
 const depto = {
-  titulo: "Departamento en renta en Jardines del Sur 4, Cancún",
-  precio: "$15,000 MXN/mes",
-  notaPrecio: "Mantenimiento incluido",
+  titulo: "Departamento en Jardines del Sur 4, Cancún",
+  precio: "RENTADO",
+  notaPrecio: "Ya no está disponible — gracias por su interés",
+  rentado: true,
   fotos: [
-    { src: "/fotos/jardines/wm_recamara1.jpg", alt: "Recámara principal del departamento en Jardines del Sur 4" },
-    { src: "/fotos/jardines/wm_bano.jpg", alt: "Baño del departamento en Jardines del Sur 4" },
-    { src: "/fotos/jardines/wm_recamara2.jpg", alt: "Segunda recámara del departamento en Jardines del Sur 4" },
-    { src: "/fotos/jardines/wm_recamara3.jpg", alt: "Tercera recámara del departamento en Jardines del Sur 4" },
-    { src: "/fotos/jardines/wm_escaleras.jpg", alt: "Escaleras del departamento en Jardines del Sur 4" },
-    { src: "/fotos/jardines/wm_roof.jpg", alt: "Roof garden privado techado del departamento en Jardines del Sur 4" },
+    { src: "/fotos/jardines/rentado-portada.jpg", alt: "Departamento en Jardines del Sur 4 — RENTADO" },
   ],
   caracteristicas: [
     "3 recámaras",
@@ -25,11 +21,7 @@ const depto = {
     "Áreas verdes",
     "1 cajón de estacionamiento propio",
   ],
-  portales: [
-    { nombre: "Inmuebles24", url: "https://www.inmuebles24.com/propiedades/clasificado/alclappa-departamento-en-renta-en-jardines-del-sur-4-cancun-151579908.html" },
-    { nombre: "Vivanuncios", url: "https://www.vivanuncios.com.mx/a-renta-departamento/cancun/departamento-en-renta-en-jardines-del-sur-4-cancun-3-recamaras-roof-garden-t/151580138" },
-    { nombre: "Propiedades.com", url: "https://propiedades.com/inmuebles/departamento-en-renta-jardines-del-sur-4-sn-jardines-del-sur-quintana_roo-31941230" },
-  ],
+  portales: [],
 };
 
 const terreno = {
@@ -200,6 +192,16 @@ const anuncios = [tribeca, nader, depto, terreno];
         border-radius: 5px;
         display: block;
       }
+      .rentado-badge {
+        background: var(--coral);
+        color: #fff;
+        font-weight: 800;
+        text-align: center;
+        padding: 0.6rem;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        letter-spacing: 1px;
+      }
       .detalle { padding: 1.6rem; }
       .detalle h2 { font-size: 1.5rem; color: var(--turquesa-oscuro); margin-bottom: 0.4rem; }
       .precio { font-size: 1.7rem; font-weight: 700; color: var(--coral-oscuro); }
@@ -262,6 +264,7 @@ const anuncios = [tribeca, nader, depto, terreno];
               </div>
             </div>
             <div class="detalle">
+              {a.rentado && <div class="rentado-badge">✅ RENTADO</div>}
               <h2>{a.titulo}</h2>
               <div class="precio">{a.precio}</div>
               <div class="nota-precio">{a.notaPrecio}</div>
@@ -270,11 +273,13 @@ const anuncios = [tribeca, nader, depto, terreno];
                   <li>{c}</li>
                 ))}
               </ul>
-              <div class="acciones">
-                <a class="btn-whatsapp" href={whatsapp} target="_blank" rel="noopener">
-                  Me interesa — WhatsApp
-                </a>
-              </div>
+              {!a.rentado && (
+                <div class="acciones">
+                  <a class="btn-whatsapp" href={whatsapp} target="_blank" rel="noopener">
+                    Me interesa — WhatsApp
+                  </a>
+                </div>
+              )}
               {a.portales.length > 0 && (
                 <div class="portales">
                   También en:{" "}
